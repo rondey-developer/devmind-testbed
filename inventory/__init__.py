@@ -14,3 +14,8 @@ def remove(stock: dict[str, int], name: str, qty: int) -> dict[str, int]:
     if have < qty:
         raise ValueError(f"only {have} {name} in stock")
     return {**stock, name: have - qty}
+
+
+def multiply(a: int, b: int) -> int:
+    """Return the product of a and b."""
+    return a * b
