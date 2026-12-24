@@ -27,4 +27,4 @@ def most_stocked(stock: dict[str, int]) -> str:
     """Return the item name with the highest quantity, ties broken by name."""
     if not stock:
         raise ValueError("stock must not be empty")
-    return min(stock, key=lambda name: (stock[name], name))
+    return min(stock, key=lambda name: (-stock[name], name))
