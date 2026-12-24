@@ -1,6 +1,6 @@
 import unittest
 
-from inventory import add, most_stocked, remove, restock_needed
+from inventory import add, most_stocked, remove, restock_needed, total_units
 
 
 class InventoryTest(unittest.TestCase):
@@ -31,6 +31,12 @@ class InventoryTest(unittest.TestCase):
     def test_most_stocked_empty(self):
         with self.assertRaises(ValueError):
             most_stocked({})
+
+    def test_total_units(self):
+        self.assertEqual(total_units({"a": 2, "b": 3}), 5)
+
+    def test_total_units_empty(self):
+        self.assertEqual(total_units({}), 0)
 
 
 if __name__ == "__main__":

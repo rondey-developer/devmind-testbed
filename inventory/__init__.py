@@ -6,6 +6,11 @@ def restock_needed(stock: dict[str, int], threshold: int) -> list[str]:
     return sorted(name for name, qty in stock.items() if qty < threshold)
 
 
+def total_units(stock: dict[str, int]) -> int:
+    """Return the total quantity across all items in stock."""
+    return sum(stock.values())
+
+
 def remove(stock: dict[str, int], name: str, qty: int) -> dict[str, int]:
     """Return a new stock dict with qty removed. Raises ValueError if not enough."""
     if qty <= 0:
