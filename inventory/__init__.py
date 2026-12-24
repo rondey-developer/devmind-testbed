@@ -20,7 +20,7 @@ def add(stock: dict[str, int], name: str, qty: int) -> dict[str, int]:
     """Return a new stock dict with qty added to the item."""
     if qty <= 0:
         raise ValueError("qty must be positive")
-    return {**stock, name: qty}
+    return {**stock, name: stock.get(name, 0) + qty}
 
 
 def most_stocked(stock: dict[str, int]) -> str:
