@@ -31,6 +31,9 @@ class InventoryTest(unittest.TestCase):
     def test_most_stocked_single_item(self):
         self.assertEqual(most_stocked({"a": 3}), "a")
 
+    def test_most_stocked_highest_quantity(self):
+        self.assertEqual(most_stocked({"apples": 2, "bananas": 7}), "apples")
+
     def test_most_stocked_empty(self):
         with self.assertRaises(ValueError):
             most_stocked({})
