@@ -1,6 +1,6 @@
 import unittest
 
-from inventory import remove, restock_needed
+from inventory import add, most_stocked, remove, restock_needed
 
 
 class InventoryTest(unittest.TestCase):
@@ -17,6 +17,20 @@ class InventoryTest(unittest.TestCase):
     def test_remove_non_positive(self):
         with self.assertRaises(ValueError):
             remove({"a": 1}, "a", 0)
+
+    def test_add_missing_item(self):
+        self.assertEqual(add({"a": 1}, "b", 3), {"a": 1, "b": 3})
+
+    def test_add_non_positive(self):
+        with self.assertRaises(ValueError):
+            add({"a": 1}, "a", 0)
+
+    def test_most_stocked_single_item(self):
+        self.assertEqual(most_stocked({"a": 3}), "a")
+
+    def test_most_stocked_empty(self):
+        with self.assertRaises(ValueError):
+            most_stocked({})
 
 
 if __name__ == "__main__":
