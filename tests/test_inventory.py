@@ -21,6 +21,9 @@ class InventoryTest(unittest.TestCase):
     def test_add_missing_item(self):
         self.assertEqual(add({"a": 1}, "b", 3), {"a": 1, "b": 3})
 
+    def test_add_existing_item(self):
+        self.assertEqual(add({"a": 2}, "a", 3), {"a": 5})
+
     def test_add_non_positive(self):
         with self.assertRaises(ValueError):
             add({"a": 1}, "a", 0)
