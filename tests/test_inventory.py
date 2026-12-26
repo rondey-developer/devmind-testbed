@@ -1,6 +1,6 @@
 import unittest
 
-from inventory import add, most_stocked, remove, restock_needed
+from inventory import add, most_stocked, remove, restock_needed, to_csv
 
 
 class InventoryTest(unittest.TestCase):
@@ -34,6 +34,18 @@ class InventoryTest(unittest.TestCase):
     def test_most_stocked_empty(self):
         with self.assertRaises(ValueError):
             most_stocked({})
+
+    def test_to_csv_sorted_with_header(self):
+        self.assertEqual(
+            to_csv({"pear": 2, "apple": 4}),
+            "name,qty\r\napple,4\r\npear,2\r\n",
+        )
+
+    def test_to_csv_escapes_csv_fields(self):
+        self.assertEqual(
+            to_csv({"red, apple": 1}),
+            'name,qty\r\n"red, apple",1\r\n',
+        )
 
 
 if __name__ == "__main__":

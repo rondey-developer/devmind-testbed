@@ -1,5 +1,8 @@
 """Tiny stock-keeping module used as a DevMind review target."""
 
+import csv
+from io import StringIO
+
 
 def restock_needed(stock: dict[str, int], threshold: int) -> list[str]:
     """Items whose quantity is strictly below threshold, sorted by name."""
@@ -28,3 +31,12 @@ def most_stocked(stock: dict[str, int]) -> str:
     if not stock:
         raise ValueError("stock must not be empty")
     return min(stock, key=lambda name: (stock[name], name))
+
+
+def to_csv(stock: dict[str, int]) -> str:
+    """Return stock as CSV with items sorted by name."""
+    output = StringIO(newline="")
+    writer = csv.writer(output)
+    writer.writerow(("name", "qty"))
+    writer.writerows(sorted(stock.items()))
+    return output.getvalue()
